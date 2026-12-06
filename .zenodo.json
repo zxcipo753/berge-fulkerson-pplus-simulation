@@ -1,0 +1,27 @@
+{
+  "title": "Simulating Berge-Fulkerson covers with one extra Petersen star",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-06",
+  "version": "1.0.0",
+  "language": "eng",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "A labelled Berge-Fulkerson cover of a cubic graph uses fifteen possible vertex stars, ten of which are the stars of the Petersen graph. Allowing just one additional star (an eleven-star P+-colouring) suffices to simulate all fifteen Berge-Fulkerson stars across a three-edge cut. We prove that K_{3,3}-v (order 5) is the smallest universal three-pole and Q_3-v (order 7) is the smallest unit-cost universal three-pole, yielding d_+(G[Q_3-v]) = d_BF(G[Q_3-v]) = d_BF(G) and K(G[L]) = K(G) for every bridgeless cubic graph G. Consequently, the implication from P+-colourability to a five-cycle double cover is equivalent over bridgeless cubic graphs to the unrestricted implication from a Berge-Fulkerson cover, at every fixed defect bound. We also determine separator restrictions on smallest counterexamples, classify all Petersen five-cycle double cover templates by syndrome and eligible repair graph (with an algebraic proof that no zero-syndrome template exists), establish exact Klein-flow and one-bit three-cut gluing criteria for a prescribed layer difference, construct sharp obstructions (orders 16, 18, 20, 88, 148, 198, and an infinite family of order 928r+466 defeating two uniform differences after r Kempe exchanges while realizing all fifteen single differences), prove exact defect d_+(J) = d_BF(J) = 2(i+j-2) across cyclic four-cuts on order 102(i+j)-4, and certify a 51-member recursively closed four-pole family and 32,184 ordered multipole joins.",
+  "keywords": [
+    "Graph theory",
+    "Berge-Fulkerson cover",
+    "Petersen colouring",
+    "Cycle double cover",
+    "Cubic graphs"
+  ]
+}

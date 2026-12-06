@@ -1,0 +1,22 @@
+# Verification for *Simulating Berge--Fulkerson covers with one extra Petersen star*
+
+Run the following from this directory on macOS or Linux with Python 3.10 or newer.
+
+~~~sh
+python3 -B run.py
+~~~
+
+The runner starts each check with the Python standard library and disables site packages. Assertions must be enabled. Each check runs in a fresh process, records its operating-system peak resident set size, and must exit successfully. All paths are relative. No network service, solver or TeX distribution is required.
+
+## Finding a certificate
+
+- **The fourteen joins.** The keys of `interfaces/resolved.json` are the zero-based indices in `certificates/direct_joins.json`. Each row gives the full edge list, its eleven-star cover in that edge order, the defect vertices, the two named source poles and the port permutation. The corresponding array in `interfaces/pure_joins.json` is an ordinary Petersen colouring of exactly those edges. The vertex maps in `interfaces/join_blocks.json` identify every eliminated eight-vertex shore. The check independently rebuilds the graph from the poles, compares every edge, verifies the matching labels, and enumerates cuts of sizes one through three.
+- **The larger search.** `interfaces/extended_ports.json` contains full internal labellings of the 25 ordered source poles used for 32,184 joins. `certificates/inputs.json.gz` gives their edge lists. Ports occur last. Each stored character in an interface model is a hexadecimal, zero-based index into the increasing list of fifteen two-bit masks. `interfaces/check_new.py` applies the twenty-four allowable label permutations, matches terminal words for each port bijection, and classifies the low cuts.
+- **Single prescribed differences.** `interfaces/axes_witnesses.json` contains fifteen completions apiece on eight specified two-defect covers. `interfaces/cell_aligned.json` gives fifteen further completions on the 466-vertex cell that align at its opposite terminals. Axis keys are two-bit matching-index masks. The five-layer label at each edge is a byte encoded by two hexadecimal digits. The verifier recovers the deleted matching and the remaining Klein flow from these labels.
+- **Four-port costs and additivity.** `fourcut.py` computes each minimum on the eight-vertex pole. It reconstructs the punctured rings, checks intact incompatible block pairs on the search poles, and tests the matching, layer and integer-flow witnesses for the periodic four-cut construction on unequal periods.
+- **Petersen templates and three-port simulation.** `certificates/check.py` regenerates the census and computes both cost tables. `templates.json` in that directory records a layer as a fifteen-bit edge set in the Petersen order of the paper. `k33.json` and `cube.json` give ordered port witnesses. The same program reconstructs the examples of orders 88, 148, 198 and 466. `pure_seed_rup.json.gz` is a reverse-unit-propagation refutation for the 52-vertex factor. `interfaces/pure_seeds.py` also decides all five source examples by projecting eight-vertex poles and searching the exact pure relations.
+- **Sharp small orders.** `bounds/key_examples.json` gives upper witnesses. `bounds/proofs.py` rebuilds the Boolean problems and checks each proof in `bounds/lower_bounds_rup.json`. `bounds/completeness.py` counts star-multiplicity orbits and checks 463 six-frame translation exclusions. `extra.py` tests every template in every frame on the minimum simple eleven-star example.
+- **Recursive composition.** `certificates/check_interfaces.py` verifies the positive boundary models, all spectra identified as complete, the 51 antichain members, every prescribed product and permutation, and the original ordered joins. Its original list contains 309 eleven-star models. The remaining fourteen have pure models checked separately.
+- **Ring and matching certificates.** `witnesses.json`, `verify.py`, `check_boundaries.py` and `bounds/nine_covers.json` determine the source graphs, period tiles, nine-matching words and oriented flow. The public seed identifiers and vertex permutations are in `witnesses.json`.
+
+Except for the explicit encodings above, a duad is a binary integer mask whose lowest bit denotes matching index 1. Half-edges are singleton vertex lists. Graph indices and edge positions start at zero. In a join, the left port at position i is identified with the right port at position pi[i]. Counts refer to labelled port bijections on the stated sources, which can produce isomorphic graphs.
