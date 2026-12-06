@@ -1,40 +1,22 @@
-# Simulating Berge-Fulkerson covers with one extra Petersen star
+# Complete multipoles for Berge–Fulkerson covers and five-cycle double covers
 
-**Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669))
+**Version 2.0.0** (December 6, 2026)
 
-**Version:** 1.0.0 (December 6, 2026)
+**Authors:** Qian Peng (`qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669)).
 
-## Abstract
+## Summary of Main Results
 
-A labelled Berge-Fulkerson cover uses fifteen possible vertex stars. Ten are the stars of the Petersen graph. We show that allowing just one further star ($P^+$-colouring) suffices to simulate all fifteen across a three-edge cut. The smallest universal three-pole is $K_{3,3} - v$ (five vertices), and the smallest unit-cost universal three-pole preserving the number of exceptional stars is $Q_3 - v$ (seven vertices), giving $d_+(G[Q]) = d_{\mathrm{BF}}(G[Q]) = d_{\mathrm{BF}}(G)$ and $K(G[L]) = K(G)$ (Theorem 1.1). Consequently, over bridgeless cubic graphs, the implication from $P^+$-colourability to a five-cycle double cover is equivalent to the unrestricted implication from a Berge-Fulkerson cover, even at each fixed defect bound (Corollary 3.1).
+- **Universal 40-vertex four-pole & linear-size complete $k$-poles (Theorem 4.1, Lemma 4.2):** Realizes all **1,725** parity-admissible ordered matching-duad words over the fixed 11-star $P^+$ palette and all **640** admissible five-layer words, yielding a connected cubic replacement of linear order for every valence $k \ge 2$ with sharp interface widths ($3$ for matching duads, $2$ for five layers). Translates six-fold lists of even subgraphs covering each edge four times into Berge–Fulkerson covers and preserves 5-CDC existence in both directions.
+- **Exact defect vs. unbounded oddness and resistance (Theorem 12.1):** For every positive even integer $d$ and every integer $m$, on arbitrary loopless $4$-regular $4$-edge-connected skeletons, constructs a simple cyclically $4$-edge-connected snark $G$ of girth $\ge 5$ with a 5-CDC satisfying $d_+(G) = d_{\mathrm{BF}}(G) = d$ and $\omega(G) \ge r(G) \ge m$ (including a reconstructed 720-vertex witness of exact defect $6$).
+- **Two-defect repair criteria:** Sharp bound of at most **3** individual open-chain exchanges to cap any prescribed five-layer labelling on six alternating noncrossing terminals (attained by a hexagon), plus an exact three-edge-disjoint-path characterization when the difference of two layers has two odd components (tested across all 3,392 allowed-support cases on the Petersen graph).
+- **Minimum universal three-poles (Theorem 1.1):** Retains the exact bidirectional equivalences for $B = K_{3,3} - v$ (order $5$, minimum universal) and $Q = Q_3 - v$ (order $7$, minimum unit-cost universal).
 
-We establish separator restrictions on a smallest counterexample (Theorem 3.2), classify all Petersen five-cycle double cover templates by syndrome and eligible repair subgraph with an algebraic proof that no zero-syndrome template exists (Theorem 4.1, Proposition 4.2), prove an exact Klein-flow criterion and one-bit three-cut gluing rule for a prescribed layer difference (Theorem 5.2, Lemma 5.4), and construct sharp repair obstructions of orders 16, 18, 20, 88, 148, 198, and an infinite family of order $928r + 466$ defeating every pair of uniform layer differences after at most $r$ Kempe exchanges while individually realizing all fifteen alternating differences (Theorems 6.1, 7.1, 7.2). Across larger cuts, we prove exact cyclic-four-cut defect additivity $d_+(J) = d_{\mathrm{BF}}(J) = 2(i+j-2)$ on simple cyclically four-edge-connected snarks of order $102(i+j)-4$ (Theorem 8.2), an infinite snark family of order $52 + 42t$ (Corollary 8.4), a 51-member recursively closed four-pole family (Theorem 8.5), and full certification of 32,184 ordered four-, five-, and six-port joins.
+## Repository Contents
 
-## Repository contents
-
-- `paper/main.tex` - LaTeX source of the manuscript (18 pages).
-- `paper/main.pdf` - Compiled PDF of Version 1.0.0.
-- `verification/run.py` - Standalone standard-library Python entry point verifying all finite bounds, RUP refutations, explicit covers, layer certificates, and multipole joins.
-- `verification/bounds/`, `verification/certificates/` - Standalone Python checkers and explicit JSON certificates.
-
-## Reproducibility
-
-Compile the manuscript with Tectonic (or `pdflatex`):
-
-```bash
-tectonic -X compile paper/main.tex
-```
-
-Run the complete standalone standard-library verification suite (Python 3.10+, no external solver or network access):
-
-```bash
-python3 -B verification/run.py
-```
+- `paper/main.tex` — AMS-LaTeX source (28 pages).
+- `paper/main.pdf` — Compiled preprint (`SHA-256: b5658221d21db4daba184e0dd0132747fcc48c4f8861f61f1a393479492ebd88`).
+- `verification.zip` — Self-contained Python 3 standard-library verification archive (`unzip verification.zip -d verify && cd verify && python3 -B run.py`; 14 suites, peak RSS ~98.5 MB).
 
 ## Author contributions and use of AI
 
 Qian Peng and Peiwei Wu conceived the research program, posed the $P^+$-colouring simulation and cycle-double-cover barrier problems, directed the proof strategy, and take full responsibility for the mathematical content of the paper. AI assistants (Codex and Antigravity) contributed substantially to proof exploration, verification scripting, and manuscript drafting.
-
-## License
-
-The manuscript (`paper/main.tex`, `paper/main.pdf`) is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The accompanying verification scripts and certificates (`verification/`) are released under the MIT License. See `LICENSE` for details.

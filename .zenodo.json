@@ -1,27 +1,31 @@
 {
-  "title": "Simulating Berge-Fulkerson covers with one extra Petersen star",
+  "title": "Complete multipoles for Berge-Fulkerson covers and five-cycle double covers",
+  "version": "2.0.0",
+  "publication_date": "2026-12-06",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-06",
-  "version": "1.0.0",
+  "access_right": "open",
+  "license": "mit",
   "language": "eng",
-  "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "description": "A labelled Berge-Fulkerson cover of a cubic graph uses fifteen possible vertex stars, ten of which are the stars of the Petersen graph. Allowing just one additional star (an eleven-star P+-colouring) suffices to simulate all fifteen Berge-Fulkerson stars across a three-edge cut. We prove that K_{3,3}-v (order 5) is the smallest universal three-pole and Q_3-v (order 7) is the smallest unit-cost universal three-pole, yielding d_+(G[Q_3-v]) = d_BF(G[Q_3-v]) = d_BF(G) and K(G[L]) = K(G) for every bridgeless cubic graph G. Consequently, the implication from P+-colourability to a five-cycle double cover is equivalent over bridgeless cubic graphs to the unrestricted implication from a Berge-Fulkerson cover, at every fixed defect bound. We also determine separator restrictions on smallest counterexamples, classify all Petersen five-cycle double cover templates by syndrome and eligible repair graph (with an algebraic proof that no zero-syndrome template exists), establish exact Klein-flow and one-bit three-cut gluing criteria for a prescribed layer difference, construct sharp obstructions (orders 16, 18, 20, 88, 148, 198, and an infinite family of order 928r+466 defeating two uniform differences after r Kempe exchanges while realizing all fifteen single differences), prove exact defect d_+(J) = d_BF(J) = 2(i+j-2) across cyclic four-cuts on order 102(i+j)-4, and certify a 51-member recursively closed four-pole family and 32,184 ordered multipole joins.",
+  "description": "Version 2.0.0 constructs an explicit 40-vertex universal cubic four-pole realizing all 1,725 matching-parity-admissible boundary words over the fixed 11-star P+ palette and all 640 admissible five-layer words, yielding a linear-order complete cubic multipole for every valence k >= 2 with sharp interface widths (3 for matchings, 2 for five layers). On arbitrary loopless 4-regular 4-edge-connected skeletons, Theorem 12.1 constructs simple cyclically 4-edge-connected snarks of girth >= 5 admitting a 5-CDC with any prescribed positive even exact defect d_+(G) = d_BF(G) = d and arbitrarily large oddness and resistance omega(G) >= r(G) >= m (including an explicit 720-vertex witness of exact defect 6). Additional theorems give a sharp three-exchange open-chain capping bound for six alternating noncrossing terminals (attained on a hexagon) and an exact three-edge-disjoint-path characterization when the prescribed difference of two layers has two odd components.",
   "keywords": [
-    "Graph theory",
     "Berge-Fulkerson cover",
     "Petersen colouring",
-    "Cycle double cover",
-    "Cubic graphs"
-  ]
+    "cycle double cover",
+    "cubic graph",
+    "multipole"
+  ],
+  "notes": "Version 2.0.0 adds the 40-vertex complete four-pole (all 1,725 matching-duad and 640 five-layer boundary words) and linear-order complete k-poles, constructs cyclically 4-edge-connected girth >= 5 snarks with 5-CDC, exact minimum defect d_+(G) = d_BF(G) = d, and unbounded oddness/resistance, and establishes sharp three-exchange noncrossing six-terminal capping and a three-edge-disjoint-path criterion for prescribed two-odd-component layer differences."
 }

@@ -1,8 +1,8 @@
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,textwidth=6.15in,textheight=8.70in,centering]{geometry}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.65in,centering]{geometry}
 \usepackage{amssymb,booktabs,array}
 \usepackage[hidelinks,unicode]{hyperref}
-\hypersetup{pdftitle={Simulating Berge-Fulkerson covers with one extra Petersen star},
+\hypersetup{pdftitle={Complete multipoles for Berge-Fulkerson covers and five-cycle double covers},
 pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Cubic graphs, matching covers and five-cycle double covers}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -26,7 +26,7 @@ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Cubic graphs, matching covers an
 \DeclareMathOperator{\Cut}{Cut}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
-\title[One extra Petersen star]{Simulating Berge--Fulkerson covers with one extra Petersen star}
+\title[Complete multipoles and five-cycle covers]{Complete multipoles for Berge--Fulkerson covers\\ and five-cycle double covers}
 \author[Q. Peng]{Qian Peng}
 \author[P. Wu]{Peiwei Wu}
 \thanks{Correspondence to Qian Peng at \texttt{qianpeng@student.unimelb.edu.au}.\protect\newline
@@ -34,24 +34,27 @@ Qian Peng, ORCID \href{https://orcid.org/0009-0009-2486-2485}{\mbox{0009-0009-24
 \quad Peiwei Wu, ORCID \href{https://orcid.org/0009-0008-3096-1669}{\mbox{0009-0008-3096-1669}}.}
 \subjclass[2020]{Primary 05C70; Secondary 05C15, 05C21}
 \keywords{Berge--Fulkerson cover, Petersen colouring, cycle double cover, cubic graph, multipole}
-\date{December 6, 2026}
+\date{Version 2.0.0, December 6, 2026}
 \begin{document}
 \begin{abstract}
-A labelled Berge--Fulkerson cover uses fifteen possible vertex stars.
-Ten are the stars of the Petersen graph. We show that allowing just
-one further star suffices to simulate all fifteen across a three-edge
-cut. The smallest universal three-pole has five vertices. The smallest
-one that preserves the number of exceptional stars has seven.
-Consequently the implication from the eleven-star palette to a
-five-cycle double cover is equivalent to the unrestricted implication
-from a Berge--Fulkerson cover, even at each fixed defect bound.
-For a specified difference of two layers we give an exact Klein-flow
-criterion and a gluing rule with at most one bit on a three-cut.
-For every nonnegative integer \(r\) we construct an optimal two-defect
-cover on \(928r+466\) vertices that defeats every pair of uniform
-layer differences after at most \(r\) alternating-circuit exchanges.
-Each of its fifteen alternating differences can nevertheless be
-prescribed individually without an exchange.
+We construct a cubic multipole of linear order for every valence at least two
+that realizes every parity-admissible boundary for two covering
+problems. One uses a Berge--Fulkerson cover with one extra Petersen
+star and the other uses a five-cycle double cover. The same cubic
+replacement translates a fourfold cover by six even subgraphs into a
+Berge--Fulkerson cover and preserves five-cycle double covers, in both
+directions. Three connecting edges
+between consecutive pieces are necessary and sufficient for the
+matching alphabet, and two suffice for five layers. For a
+prescribed difference of two layers with exactly two odd components,
+we characterize its realizable support constraints by three
+edge-disjoint paths in a contraction. On six alternating terminals
+with noncrossing linkages, any five-layer labelling can be capped
+after at most three individual open-chain exchanges. A hexagon
+attains this bound. Finally, on arbitrary four-regular
+four-edge-connected skeletons we construct snarks having both
+covers, any fixed positive even minimum defect, and arbitrarily
+large oddness and resistance.
 \end{abstract}
 \maketitle
 
@@ -115,6 +118,16 @@ introduce three-edge cuts. We identify what a minimum counterexample
 can retain at such a cut and give a six-terminal formulation for the
 two-defect case.
 
+Theorem~\ref{th:allports} extends the boundary construction to all
+valences. A four-pole that realizes every parity-admissible word
+allows two letters to be rewritten without disturbing the other
+ports. A three-edge interface then carries any value of the
+five-dimensional matching flow space. Corollary~\ref{cor:skeleton}
+gives simultaneous cubic reductions for six even subgraphs covering
+each edge four times and five even subgraphs covering each edge twice.
+Theorem~\ref{th:host} constructs non-Petersen-colourable snarks on
+arbitrary four-regular skeletons while controlling the exact defect.
+
 A second question concerns the freedom to keep part of a given
 cover. Deza and Dutour Sikiri\'c record three length types of circuit
 double covers of \(P\) \cite{deza}. We classify their pullbacks by
@@ -125,6 +138,10 @@ The matching-deletion characterization of Hoffmann-Ostenhof
 \cite{hoffmann} suggests the appropriate flow. We determine the
 additional condition imposed by a prescribed difference, and the
 boundary information needed to glue two such solutions.
+When the prescribed difference has two odd components,
+Theorem~\ref{th:threepaths} gives an exact support test and a
+weighted path optimum. Theorem~\ref{th:disk} gives a sharp
+open-chain extension theorem on six alternating terminals.
 Sections~\ref{sec:finite} and~\ref{sec:barriers} use these
 criteria to distinguish one prescribed difference from two.
 Section~\ref{sec:poles} studies four-, five- and six-port joins,
@@ -367,6 +384,266 @@ A pure colouring pulls back a 5-CDC of \(P\). Thus the defect of a
 counterexample within this bound is two. Combine
 Corollary~\ref{cor:equivalence} and Theorem~\ref{th:separators}.
 \end{proof}
+
+\section{Complete boundary relations in arbitrary valence}\label{sec:allports}
+At a vertex of degree larger than three, parity records more than an
+ordered BF star. Put \(W_j=\{x\in\F^j:|x|\ {\rm even}\}\).
+For matching labels use \(g(d)=\one_6+\chi_d\in W_6\), and for
+five-layer labels use \(g(d)=\chi_d\in W_5\). In either alphabet a
+cubic star is legal for the unrestricted problem precisely when its
+three values sum to zero. In the second alphabet the three duads
+are the three sides of a triangle. We call a boundary word
+\emph{admissible} when its \(g\)-sum is zero. Summing over a pole
+proves necessity, since each internal edge is counted twice.
+
+Fiol and Vilaltella~\cite{fiol} constructed colour-complete
+multipoles of linear order for the three Tait colours. Here the
+matching alphabet has fifteen letters, the five-layer alphabet has
+ten, and the eleven-star restriction further constrains local
+matching configurations. We use the same graph for both extension
+problems. Each extension is chosen independently.
+
+\begin{theorem}\label{th:allports}
+For every \(k\ge2\) there is a connected cubic \(k\)-pole \(U_k^*\)
+of order \(O(k)\) on which every admissible ordered matching word
+extends with the eleven-star palette and every admissible ordered
+five-layer word extends. In a chain of bounded-size pieces three
+connecting edges suffice between consecutive pieces. Any cut of a
+matching-complete pole that separates at least three terminals on
+each side has at least three internal edges. For the five-layer
+alphabet alone the corresponding sharp width is two when both
+sides have at least two terminals.
+\end{theorem}
+
+We first give a four-port construction small enough to check by
+hand. Take two squares with one port at each corner. In cyclic
+order their port labels are \((a,b,p,q)\) and \((p,c,q,d)\).
+Join the two copies of \(p\) and the two copies of \(q\). The
+remaining ports are ordered \(a,b,c,d\). Replace each of the eight
+vertices by the five-vertex pole \(B=K_{3,3}-v\) of
+Lemma~\ref{lem:cost}, with any fixed port orders.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(188,65)
+\linethickness{0.65pt}
+\put(23,14){\line(0,1){36}}\put(23,14){\line(1,0){36}}
+\put(23,50){\line(1,0){36}}\put(59,14){\line(0,1){36}}
+\put(7,14){\line(1,0){16}}\put(7,50){\line(1,0){16}}
+\put(59,14){\line(1,0){71}}\put(59,50){\line(1,0){71}}
+\put(112,32){\line(1,1){18}}\put(112,32){\line(1,-1){18}}
+\put(130,14){\line(1,1){18}}\put(130,50){\line(1,-1){18}}
+\put(148,32){\line(1,0){17}}\put(97,32){\line(1,0){15}}
+\put(23,14){\circle*{3}}\put(23,50){\circle*{3}}
+\put(59,14){\circle*{3}}\put(59,50){\circle*{3}}
+\put(112,32){\circle*{3}}\put(130,14){\circle*{3}}
+\put(130,50){\circle*{3}}\put(148,32){\circle*{3}}
+\put(0,11){\makebox(0,4)[r]{\(a\)}}\put(0,47){\makebox(0,4)[r]{\(b\)}}
+\put(171,29){\makebox(0,4)[l]{\(c\)}}\put(93,29){\makebox(0,4)[r]{\(d\)}}
+\put(85,53){\makebox(0,5){\(p\)}}\put(85,2){\makebox(0,5){\(q\)}}
+\end{picture}
+\caption{The two joining edges meet adjacent corners of the left square
+and opposite corners of the right square. Each dot is expanded to \(B\).}
+\label{fig:squares}
+\end{figure}
+
+\begin{lemma}\label{lem:switch}
+The resulting 40-vertex four-pole has exactly 1725 ordered
+eleven-star words and 640 ordered five-layer words. Each set
+consists of all admissible words for its alphabet.
+\end{lemma}
+\begin{proof}
+At four ports admissibility is \(a+b=c+d\) in the unshifted
+duad coordinates. Four edges of a complete graph with even degree
+at every vertex are two repeated pairs or a four-circuit. Up to
+permutation of the ground set this gives the ten rows below.
+Within a square with ports \(t_0,\ldots,t_3\) let \(z\) be the
+internal edge just before \(t_0\). At each corner replace the
+incoming \(z\) by \(z+t_i+\eta\), where \(\eta=\one_6\) for
+unrestricted matching stars and \(\eta=0\) for five layers.
+The table lists the joins \(p,q\) and initial duads \(u,v\).
+The updates stay in the alphabet and close each square.
+\begingroup\predisplaypenalty=0
+\[
+\begin{array}{@{}c@{\quad}c@{\quad}c@{}}
+\toprule
+(a,b,c,d)& (p,q,u,v)\text{ for matchings}&(p,q,u,v)\text{ for five layers}\\
+\midrule
+12,12,12,12&12,12,34,34&12,12,13,13\\
+12,12,13,13&13,13,45,24&13,13,23,12\\
+12,13,12,13&13,12,34,24&13,12,13,12\\
+12,13,13,12&13,12,34,45&13,12,13,23\\
+12,12,34,34&34,34,56,12&12,12,13,13\\
+12,34,12,34&34,12,34,12&12,34,13,13\\
+12,34,34,12&34,12,34,56&12,34,13,13\\
+12,23,34,14&34,14,35,25&23,12,23,12\\
+12,34,23,14&34,12,34,25&12,34,13,15\\
+12,23,14,34&34,14,35,12&23,12,23,13\\
+\bottomrule
+\end{array}
+\]
+\endgroup
+Index permutations are used on the unrestricted squares before
+expansion. Each resulting BF star extends on \(B\) in the fixed
+eleven-star palette. A Tait colouring of the capped \(B\) extends
+any ordered triangle on its three ports. For an alphabet of
+\(m=\binom{j}{2}\) letters the count is
+\(m+6\binom m2+72\binom j4\), giving the stated values.
+\end{proof}
+
+All eight expansions are necessary within this two-square design
+if its unexpanded corners are restricted to the eleven stars.
+For a direct check, use the square recurrence in the proof, rejecting
+a step at a restricted corner unless its star belongs to
+\(\N\cup\{T\}\). Apply it to each of the 255 proper subsets of
+expanded corners. Each resulting relation omits a word.
+This is a restriction on the specified design. A second construction
+on 42 vertices uses the Petersen four-pole obtained by cutting
+two independent edges and a 32-vertex four-pole from the serial
+catalogue. Two of their ports are joined. The supplement provides
+the edge list and internal extensions for all 80 matching orbits
+under the stabilizer of \(T\) and all ten five-layer orbits. Two
+copies of that 32-vertex pole also give a matching-complete
+four-pole when the catalogue ports are reordered \(2,3,1,0\)
+(numbering from zero) and joined in series. These witnesses
+independently realize the full relation using the earlier library.
+
+\begin{proof}[Proof of Theorem~\ref{th:allports}]
+Regard the letters of a word as edges of a loopless multigraph on
+the ground set of five or six indices. The four-pole replaces any
+pair by another pair with the same binary sum. This includes
+exchanging positions and transmitting a pair unchanged. We show
+that pair operations can reduce every admissible word to equal
+pairs, with one legal triple left when the length is odd.
+
+Remove equal pairs whenever possible. In the remaining simple
+graph a three-edge path \(ab,bc,cd\) on distinct vertices allows
+the replacement \(ab,cd\mapsto bc,ad\), after which two copies
+of \(bc\) can be removed. A connected simple graph having an edge
+and no such path is a star or a triangle. With even index degrees
+all nontrivial components must therefore be triangles. Two
+disjoint triangles can be joined into a six-circuit by replacing
+one edge in each, after which the path operation applies. A single
+triangle is a legal final triple in the five-layer alphabet. In
+the matching alphabet the even-degree case has even word length
+and hence cannot finish with a single triangle.
+
+For odd matching length the six index degrees are all odd.
+In the absence of the required path the components are odd-degree
+stars. On six vertices their possibilities are three isolated
+edges, a three-leaf star and one edge, or a five-leaf star. The
+middle possibility has even length. Three disjoint edges are a
+legal final BF triple. In the five-leaf star with centre \(v\),
+replace \(va,vb\) by \(ca,cb\) using a third leaf \(c\).
+The path \(a,c,v,d\) through a fourth leaf permits a removal.
+
+For fixed \(k\), put the \(k\) positions on parallel strands.
+A sweep puts a copy of the complete four-pole on every pair of
+strands in a fixed order. A sweep can perform one chosen operation
+and transmit all other pairs unchanged. Move each duplicate to
+two reserved positions at the end and leave those strands unchanged
+in subsequent operations. The reductions above use a bounded
+number of operations and exchanges per removal. Finitely many
+sweeps therefore suffice uniformly over all words of this length.
+Join the reserved ends in pairs, and cap the last triple by \(B\)
+in the odd case. The same fixed network serves both alphabets.
+For \(k=2\), opening an edge of \(K_4\) supplies the required
+two-pole. All strand joins may use this two-pole in place of a
+bare wire to keep internal edges simple.
+
+It now suffices to keep only fixed pieces of arities three, four,
+five, and seven. Every element of \(W_6\) is a sum of three
+matching values. In unshifted coordinates, weight zero is a
+triangle, weight two is a duad plus two equal duads, weight four
+uses two disjoint duads with one split into a two-edge path, and
+weight six uses three disjoint duads. Translation by \(\one_6\)
+permutes these possibilities. The same three-term assertion holds
+in \(W_5\), where even two duads already suffice for all weights
+zero, two and four.
+
+For each successive port of a word use a seven-pole with three
+incoming and three outgoing ports. Represent each prefix sum by
+three values on the corresponding interface. The exterior letter
+and its two adjacent prefix sums add to zero, so the seven-pole
+extends them. Use zero triples at both end caps. There are \(k\)
+identical pieces and two caps. In a connected cubic \(k\)-pole with
+\(n\) vertices, \(3n-k\ge2(n-1)\), so the order has the correct
+linear growth. Five layers alone permit five-port pieces with two
+incoming and two outgoing values. Cap each end by an equal pair.
+
+On either side of a putative matching interface with at least
+three terminals one can prescribe any total in \(W_6\) by varying
+three letters. Choosing total \(\one_6\) on each side gives an
+admissible global word. This value is the sum of neither zero, one
+nor two matching values. A five-layer interface with at least
+two terminals on each side must carry every element of \(W_5\),
+where a single duad cannot represent zero and an empty interface
+cannot represent a duad. This proves sharpness.
+\end{proof}
+
+\begin{corollary}\label{cor:skeleton}
+Let \(S\) be a finite connected loopless graph of minimum degree
+at least two, allowing parallel edges. Replace every vertex of
+degree \(k\) by \(U_k^*\) in any port order, and call the cubic
+graph \(S^*\). Then
+\begin{align*}
+ S\text{ has six even subgraphs covering each edge four times}
+ &\ \Longleftrightarrow\ S^*\text{ has a BF cover}\\
+ &\ \Longleftrightarrow\ S^*\text{ has a }\pp\text{-colouring},\\
+ S\text{ has a 5-CDC}&\ \Longleftrightarrow\ S^*\text{ has a 5-CDC}.
+\end{align*}
+If \(S\) has a nowhere-zero Klein flow, \(S^*\) has both covers.
+This includes all four-edge-connected skeletons. If \(S\) is
+bridgeless then \(S^*\) is bridgeless.
+\end{corollary}
+\begin{proof}
+In the first line label each edge of \(S\) by its four covering
+indices. Its complement is a matching duad. The conservation
+equations are exactly those of Theorem~\ref{th:allports}.
+Restriction from the replacement poles gives the converse even
+for an unrestricted BF cover. For five layers the covering pair
+itself is the duad. A Klein flow lifts by mapping its three
+nonzero values to the three matching values of any syntheme, or
+to the three duads of a triangle. In both cases the images sum
+to zero. A four-edge-connected graph has two edge-disjoint
+spanning trees by the spanning-tree packing theorem~\cite{nw}.
+For each tree take an even subgraph containing every edge outside
+the tree, correcting the odd degrees along the tree. The two even
+subgraphs cover every edge, giving a Klein flow.
+
+Within a complete pole a bridge must cut off exactly one port on
+one side. Indeed zero is realizable by a word of any length other
+than one, including the empty word. Prescribing zero on both sides
+would force a zero value on the bridge. An internal bridge
+isolating a single port belongs to a lifted exterior circuit
+through that port edge when the skeleton is bridgeless. Every
+other internal edge already lies on a circuit, and every skeleton
+circuit lifts since each pole is connected.
+\end{proof}
+
+The same boundary argument allows any disjoint selection of
+pieces in an existing coloured network to be replaced. There is
+also an exact completion rule for a four-pole relation \(R\).
+Write \(Q(R)=\{a+b:(a,b,c,d)\in R\}\) in raw duad coordinates,
+and write \(U\) for the complete four-port relation. Relational
+composition gives
+\[
+ U R U=\{(a,b,c,d):a+b=c+d\in Q(R)\}.
+\]
+Indeed one passes from any input pair in a given sum to the left
+pair of a witness in \(R\), and similarly on the right. For the
+51 certified lower spectra in Theorem~\ref{th:closure}, the
+numbers with respectively 31, 28, and 16 distinct sums are
+45, 4, and 2. Their common sums are zero and all fifteen
+weight-four sums. The count follows by taking \(a+b\) on the raw
+words of each mask. Thus 45 certified relations become complete
+after two such attachments. Every one of the 51 can be placed,
+with these attachments and arbitrary port orders, at any vertex
+of a four-regular skeleton, since a constant exterior duad works
+throughout. Section~\ref{sec:independent} gives a construction
+where the exact positive defect of each chosen piece survives
+this unrestricted wiring.
 
 \section{Petersen templates and their syndromes}\label{sec:templates}
 Write \(y(d)\in\binom{[5]}2\) for the label on the Petersen edge
@@ -686,6 +963,274 @@ the remaining freedom as a binary cycle space together with the
 Klein extension test. A failure for every \(H_q\) of one cover
 does not decide the six-terminal question.
 
+\section{A three-path criterion with reserved edges}\label{sec:threepaths}
+The Klein-flow condition becomes a cut condition when the prescribed
+difference has two odd components. Throughout this section the
+components of an even subgraph include its isolated vertices.
+Huck and Kochol~\cite{hk} proved the 5-CDC theorem for oddness at
+most two. Zhang~\cite[Theorem~3.1 and Lemma~3.6]{zhang} related a
+prescribed common even subgraph to nowhere-zero four-flows on two
+overlapping graphs. H\"agglund and Markstr\"om~\cite{shortest} used
+the total length of three disjoint paths between odd circuits for
+a shortest-cover bound. Here the path support characterizes
+exactly which off-circuit edges may be reserved for the
+intersection of two specified layers.
+
+\begin{theorem}\label{th:threepaths}
+Let \(H\) be a spanning even subgraph of a finite loopless cubic
+multigraph \(G\), with exactly two components of odd order. Contract
+its components to obtain \(J\). Write \(s,t\) for its two odd
+vertices and \(N=E(G)\setminus H\), retaining the identities of
+parallel edges and loops in \(J\). For any \(A\subseteq N\), there
+is a 5-CDC with
+\[
+ L_1\sym L_2=H,\qquad N\setminus(L_1\cap L_2)\subseteq A
+\]
+if and only if \(J[A]\) contains three edge-disjoint \(s,t\)-paths.
+Equivalently, every \(s,t\)-cut contains at least three edges of
+\(A\). For nonnegative edge costs on \(N\), the minimum cost
+of \(N\setminus(L_1\cap L_2)\) is the minimum total cost of
+three such paths in \(J\), with the empty optimum interpreted as
+infinite.
+\end{theorem}
+\begin{proof}
+Take a completion and project its last three layers to \(\Kl\) as
+in Theorem~\ref{th:single}. On \(J\), its nonzero support \(D\)
+is \(N\setminus(L_1\cap L_2)\). Its degree at each contracted
+component has the parity of the component order. Indeed every
+omitted edge belongs to the zero matching \(Z=L_1\cap L_2\),
+with an even number of endpoints in that component. Loops count
+twice in this statement. Every \(s,t\)-cut in \(D\) therefore
+has odd size. Its crossing values sum to zero, excluding size
+one. The edge version of Menger's theorem gives the three paths.
+
+Conversely orient three edge-disjoint paths from \(s\) to \(t\).
+Delete directed cycles in their union. The remaining acyclic
+support has a unit-capacity flow of value three, with three arcs
+leaving \(s\), three entering \(t\), and equal numbers \(h\) of
+incoming and outgoing arcs elsewhere. In a decomposition into
+three paths each path visits a vertex at most once, so \(h\le3\).
+At every intermediate vertex independently pair the incoming
+with the outgoing arcs. Acyclicity makes the paired arcs three
+paths again. Give the paths the three distinct nonzero Klein
+values and give unused edges zero. At an intermediate circuit
+the \(h\) colours appearing on incoming arcs are distinct.
+
+The pairing must respect the missing-partial-sum condition of
+Proposition~\ref{prop:contract}. The following small calculation
+chooses it before any path colours are named. Keep only the
+\(2h\) active positions in circular order. For each choice of
+incoming positions try all bijections to the remaining positions.
+Give each matched pair the same symbol from \(1,\ldots,h\), read
+as the nonzero two-bit integers. Keep a bijection if its prefix
+XORs, including zero, use at most three of the four values. Any
+renaming of the three nonzero Klein values is linear. The table
+counts incoming-position subsets by the number of available
+bijections.
+\[
+\begin{array}{c|rrr}
+h&1\text{ bijection}&2\text{ bijections}&4\text{ bijections}\\
+\hline
+1&2&0&0\\
+2&4&2&0\\
+3&12&6&2
+\end{array}
+\]
+In particular the choices exist. The table can also be checked
+by writing the same symbol at positions \(i,\pi(i)\) for each
+incoming \(i\), for the at most six permutations \(\pi\).
+An unused even circuit has only zero values. At an odd circuit
+the three active entries are the three distinct Klein values,
+whose prefix sums miss a value in every order. An isolated odd
+vertex uses all three incident edges. Thus every circuit has
+evenly many zero occurrences, and all the conditions of
+Proposition~\ref{prop:contract} hold. Its construction produces
+the required five layers. Cycle removal can only reduce a
+nonnegative cost. Necessity applied with \(A=D\) gives the reverse
+cost inequality.
+\end{proof}
+
+For a bridgeless \(G\) the whole quotient satisfies the three-cut
+condition: a cut separating \(s,t\) has odd size, and a size-one
+cut would give a bridge of \(G\). This applies in particular to
+any specified 2-factor with exactly two odd circuits. It also
+applies to \(H=M\sym M'\) whenever two perfect matchings meet in
+exactly one edge. The two isolated endpoints of that edge are
+then the odd components of \(H\). Given a two-defect cover with
+such a pair, the theorem directly constructs a cover with that
+alternating difference. For more odd components the same proof
+works if they can be paired into vertex-disjoint subgraphs of
+the quotient, each containing three edge-disjoint paths joining
+its pair. Outside these subgraphs the circuits are even and take
+zero off-circuit values. The verifier independently compares the
+cut test and the weighted output of a constructive algorithm with the full template list for all 41 eligible
+differences and all 3392 choices of allowed support on \(P\).
+
+\section{Open chains on six terminals}\label{sec:disk}
+At a five-layer vertex the three labels form a triangle of
+two-subsets of \([5]\). For a transposition of two layer indices
+\(i,j\), select the edges containing exactly one of \(i,j\).
+Every internal vertex has selected degree zero or two. Its paths
+pair the selected terminals, and interchanging \(i,j\) on any
+subset of these paths preserves every internal vertex equation.
+We count one \emph{round} for one transposition applied to any
+subset of its open paths. Closed circuits are excluded from this
+definition. A terminal is a separate leaf, even when two terminal
+edges have a common internal vertex.
+
+\begin{theorem}\label{th:disk}
+Let \(A\) be a cubic six-pole with a circular order on its ends
+in which no two vertex-disjoint terminal paths have alternating
+endpoints. Split the ends into two alternating triples. Every
+five-layer labelling of \(A\) can be made to cap at both triples
+by at most three individual open-chain exchanges. Three rounds
+are necessary for a particular labelling of a hexagon, even when
+closed circuits can also be exchanged.
+\end{theorem}
+\begin{proof}
+Write \(w\) for the six ordered labels, which sum to zero by
+cancellation. A triple caps precisely when its sum is zero.
+There are 571 such ordered six-letter states up to permuting the
+five layers. For a transposition \(\gamma\) mark the positions
+meeting \(\gamma\) once. Consider every noncrossing perfect
+pairing of the marked positions. The paths in the actual graph
+give one of these pairings. For a subset of its pairs, add
+\(\gamma\) at each of their endpoints to obtain a successor.
+
+Start with the set of states that cap. Include another state if
+there exists a transposition for which \emph{every} permitted
+pairing has \emph{some} subset giving a previously included
+state. The actual pairing is observable before the subset is
+chosen. This induction gives a move on the actual graph under
+the stated disjoint-path hypothesis. The numbers of newly
+included states at each step are given below. The first triple
+is indicated by its positions from zero. Circular reflection,
+rotation, and exchange of triples cover the remaining orders.
+\[
+\begin{array}{c|rrrr}
+\text{positions}&0\text{ rounds}&1&2&3\\
+\hline
+0,1,2&33&0&0&0\\
+0,1,3&33&112&55&0\\
+0,2,4&33&168&282&88
+\end{array}
+\]
+For reproducibility, form every ordered five-letter prefix and
+append its XOR when that XOR is a duad. For each orbit and each
+of the ten transpositions, pair the first marked position with
+each later marked position, recurse on the remaining marks, and
+discard interlaced pairs. Enumerate subsets of each surviving
+pairing and apply the induction above. The last row covers every
+orbit. At most three paths are involved in one transposition.
+Switching a subset or its complement gives boundary words
+differing by a global permutation of those two layers.
+Consequently every strict reduction of rank can use a single
+open path. This argument identifies the boundary words. The
+next reduction works for every internal labelling of that word.
+
+For sharpness use a hexagon with one port at each vertex
+\(0,\ldots,5\). On edges \(i(i+1)\) in circular order use the
+integer masks
+\[
+ (3,5,6,3,5,9),\qquad
+ (10,6,3,5,6,12)\ \text{on the corresponding ports}.
+\]
+For example, mask \(3\) means layers 1 and 2. Take the even
+positions as the first triple. To check failure within two
+rounds, for each first transposition enumerate the subsets of
+its open paths and its possible closed hexagon. If the resulting
+triple sum is nonzero, a single last transposition can correct
+it only if that sum itself is a duad and one selected path joins
+the two triples. In fact the initial sum is mask 15. For transposition masks
+\(3,12\) the paired terminal paths have ends \(13,04\), for
+\(5,10\) they have ends \(15,24\), and for \(6,9\) they have
+ends \(35,02\), writing positions from zero. These are precisely
+the transpositions contained in the syndrome, and all these
+pairs lie within triples. Every possible first move therefore
+leaves a weight-four syndrome. A three-round solution uses the
+open path at position zero successively with masks \(3,5,10\).
+\end{proof}
+
+\begin{corollary}\label{cor:cofacial}
+Suppose a bridgeless cubic graph has a BF cover with at most two
+defects. If the two nonadjacent defect vertices can be deleted
+so that the resulting six-pole lies in a disc with its ends on
+the boundary, the graph admits a 5-CDC. The result holds for
+two different extra stars and for parallel edges. For the mixed
+order \(0,1,3\), the weaker hypothesis that the required two
+paths cannot cross in the stated terminal order suffices, and
+one open-chain exchange of a suitable template suffices.
+\end{corollary}
+\begin{proof}
+The zero-defect and adjacent-defect statements follow from the
+Petersen templates and the direct repair in
+Section~\ref{sec:templates}. After deleting nonadjacent defects
+the pole is purely coloured and admits each template pullback.
+In the alternating case apply Theorem~\ref{th:disk}. If the
+triples are consecutive they can be capped in the disc. The
+resulting bridgeless planar graph is Tait-colourable by the
+four-colour theorem, in its equivalent planar four-flow form.
+
+For the mixed order call the positions \(A,A,B,A,B,B\). Let
+\(d,e\) be the matching duads at positions 3 and 2. Choose a
+two-subset \(q\) meeting each of \(d,e\) exactly once. If the
+duads are equal choose one of their elements and one outside.
+If they are disjoint choose one of each. If they meet use the
+two unshared elements. At each removed star exactly two ports
+meet \(q\) once, including the specified port. Among the four
+selected positions the two triples alternate. Use a weight-two
+template with eligible subgraph \(H_q\), supplied by
+Theorem~\ref{th:census}. Its syndrome is the same at either
+extra star. A pairing within each triple would cross. A path
+between the triples therefore exists and exchanging the two
+syndrome layers on it corrects both sums.
+\end{proof}
+
+In fact the cofacial graph-level conclusion holds without
+starting from a BF cover. For the alternating case identify the
+two caps to a single six-valent vertex in the disc. Identification
+preserves bridgelessness, and the plane graph admits a nowhere-zero
+Klein flow by four-colouring its dual. Map the three nonzero values
+to a triangle of five-layer labels and restrict to the pole. For
+the mixed order draw the two caps so only the arms to positions
+2 and 3 cross once. Put a vertex at the crossing. The plane graph
+is obtained by identifying two subdivision vertices of the
+bridgeless capped graph and is again bridgeless. Its Klein flow
+gives a triangle-valued boundary with distinct entries at positions
+0 and 1 and at positions 4 and 5. All 84 ordered words in a fixed
+triangle having these inequalities and total zero are in the
+mixed winning set above, as is checked by the same recurrence.
+The consecutive case is planar. Deleting either cap from any of
+these graphs gives a planar graph. The stronger graph-level Tait
+conclusion for 2-connected apex cubic graphs is the subject of
+the preprint of Inoue et al.~\cite{apex}. The open-chain bounds
+here concern the starting labelling, and the disjoint-path
+hypothesis of Theorem~\ref{th:disk} also applies without specifying
+an embedding.
+
+There is a precise limit to discarding topology. Allow all
+terminal pairings independently at each move. Up to permutations
+within each triple, interchange of triples and permutation of
+layers there are 31 states, of which 28 have nonzero triple sum
+\(s\). All 28 survive the adversarial recurrence indefinitely.
+Indeed only a transposition equal to \(s\) could reach zero in
+one move. In that case \(s\) has weight two and each triple has
+evenly many selected positions since \(s\cdot s=0\). The
+adversary can pair within both triples. This describes the
+pairing game. A single graph has additional linkage constraints.
+
+On actual six-poles, using all 50 starting templates of the
+specified cover, minimum open-chain distances for the examples
+of orders \(16,20,88,198,466\) described below are respectively
+\(1,2,2,1,4\). At order 198 we take the optimal two-defect cover.
+For the lower bounds try each transposition and all subsets of
+the resulting open paths in the given graph to the preceding
+depth. For the upper bounds the supplement gives the starting
+template, the chosen terminals and the full final edge labels.
+Each listed witness uses a single open path per round. These exchanges operate on five layers after opening the two
+defects. The matching-index circuit exchanges in
+Theorem~\ref{th:chain} act on a different labelling.
+
 \section{Smallest obstructions for fixed templates}\label{sec:finite}
 \begin{theorem}\label{th:minimum}
 The smallest orders at which all ten weight-four tests fail for a
@@ -786,7 +1331,7 @@ a five-layer certificate on their original cover with one specified
 alternating difference \(H_q\).
 
 \section{How many differences can be kept?}\label{sec:barriers}
-For an absent spread line \(S=\{q,d,t\}\), a useful
+For an absent spread line \(S=\{q,d,t\}\), there is a useful
 candidate in Theorem~\ref{th:single} is the set \(Z\) of all edges
 labelled \(d\) or \(t\). It is a matching, since a common vertex
 would have star \(S\), and all its endpoints lie on \(H_q\).
@@ -1304,6 +1849,154 @@ line-graph distance both zero and one. All 13200 therefore require
 an extra star. The count gives a finite test on graphs known in
 advance to be outside the pure palette.
 
+\section{Exact defect on arbitrary four-regular skeletons}\label{sec:independent}
+Liu, Hao and Zhang~\cite{liu} proved the BF conjecture for
+Kochol's cyclically six-edge-connected superposition family and
+some larger families. Here we prescribe the minimum defect under
+arbitrary connections. We combine the lower bound of
+Theorem~\ref{th:puncture} with four purely coloured pieces.
+The edge resistance \(r(G)\) is the least number of
+edges whose deletion permits a proper three-edge-colouring.
+The oddness \(\omega(G)\) is the least number of odd circuits in
+a 2-factor.
+
+\begin{theorem}\label{th:host}
+Let \(S\) be any nonempty finite loopless four-regular four-edge-connected
+multigraph. Partition its vertices into \(I,J\), assigning an
+integer \(k_v\ge2\) to each \(v\in I\). There are specified
+four-poles of order \(102k_v+30\) on \(I\) and of order 50 on
+\(J\), such that replacing the vertices of \(S\) in
+\emph{any} port orders gives a simple snark \(G\) of girth at
+least five and cyclic edge connectivity four. It has a 5-CDC and
+\[
+ d_{\rm BF}(G)=d_+(G)=2\sum_{v\in I}(k_v-1),
+ \qquad \omega(G)\ge r(G)\ge |J|.
+\]
+The same lower bound \(|J|\) holds for the number of vertices
+whose deletion permits a three-edge-colouring. The skeleton
+\(S\) is a minor of \(G\).
+\end{theorem}
+\begin{proof}
+As a first type of central piece take \(U_{k_v}\) from
+Theorem~\ref{th:puncture}. Its boundary in the optimal colouring
+can be ordered \((a,a,b,b)\). Its \(2k_v-2\) surviving defects
+are paired on adjacent vertices, all with the same extra star.
+As the second type take the first Blanu\v{s}a snark with two
+independent edges cut. Use edges 0 and 23 of the 27-edge list
+in the supplement, numbering from zero. The archived ordinary
+colouring restricts to a pure word \((a,a,b,b)\). This four-pole
+has no Tait colouring, even when its four boundary colours are
+free. For a short reproducible decision, give each edge its
+domain of three colours, fix the three colours at one vertex in
+one order, remove each singleton from the domains of adjacent
+edges, and branch on any remaining nonsingleton of minimum
+size. All branches give an empty domain. The four port vertices
+are distinct, so a Tait colouring of the internal graph alone
+would extend to its four free ends.
+
+Use \(W_8\) from Proposition~\ref{prop:wire}, ordering the ends
+of each connector at the same deleted Petersen vertex. Its pure
+words include \((x,x,y,y)\) whenever \(x=y\) or \(x,y\)
+belong to different spread lines. Two such pieces in series
+therefore transmit any equal pair \((x,x)\) to any equal pair
+\((y,y)\): choose an intermediate duad on a spread line
+different from both endpoint lines. Attach two copies on either
+side of each central piece. The resulting four-pole can have
+any prescribed equal pair on the left and any on the right,
+at the cost of the colouring of the central piece. Take all
+exterior duads equal to one fixed letter across the entire host.
+All gluings now work. The unrestricted lower bounds on the
+pieces \(U_{k_v}\) add regardless of the actual boundary words.
+There are no extra stars in the attachments. This proves both
+equalities. Choose a partition of the six indices bisecting each
+duad of \(T\). Its template permits repair on every one of the
+edges joining a designated defect pair. They are disjoint, so
+the simultaneous repair gives a 5-CDC.
+
+For resistance, every copy of the second central piece must lose
+an internal edge in any deletion making the graph three-edge-
+colourable. These edge sets are disjoint. The same argument
+applies to vertex deletions. Given a 2-factor, remove one edge
+from each odd circuit, use one colour on the complementary
+matching, and alternate the other two on the remaining paths
+and even circuits. This proves \(r(G)\le\omega(G)\). Nonempty
+\(I\) precludes a pure colouring, hence a Tait colouring.
+When \(I\) is empty the obstruction in each second piece gives
+the same non-Tait conclusion.
+
+We give the connectivity details since arbitrary port orders
+are allowed. Each individual \(W_8\) and \(U_k\) is formed by
+deleting adjacent vertices in a simple cyclically four-edge-
+connected graph of girth at least five. The four port vertices
+are distinct and mutually nonadjacent. In each such piece any
+set containing a circuit has at least four edges leaving it,
+counting its ports to the exterior. Restoring the deleted
+vertices would preserve a smaller cut, and the opposite shore
+still contains at least those two vertices. In a cubic graph a
+nonempty forest shore of a cut of size at most three can only
+be a single vertex. The same circuit-shore property holds for
+the second central piece: restoring its two cut edges can only
+decrease the outgoing count. If the complement in the original
+Blanu\v{s}a graph is a singleton, at least three of the four
+distinct ports are on the chosen side and at least two internal
+edges reach that singleton. For the entire piece its outgoing
+count is four. The supplement verifies cyclic connectivity and
+girth of this 18-vertex graph from its edge list.
+
+Each individual piece is connected and internally bridgeless.
+For the vertex-deleted pieces a disconnected component with at
+most two ports, or a side of a bridge with at most two ports,
+would have at most three outgoing edges. An acyclic such shore
+would be a singleton with at least two ports, which the distinct
+endpoints exclude. The same argument applies to the edge-opened
+piece using its circuit-shore property. A disconnected acyclic
+component with at most two outgoing edges is impossible by the
+same forest count.
+
+Regard the five pieces at a host vertex as five vertices of an
+expanded four-regular skeleton, with two parallel edges between
+successive pieces. Splitting a four-valent vertex into two,
+distributing its old edges two to each, and adding two parallel
+edges preserves four-edge-connectivity. Indeed any split of
+the other vertices into two nonempty sets has at least two
+edges between them: the two old cuts have total size at least
+eight and at most four incidences go to the deleted vertex.
+A cut separating the new vertices therefore has size at least
+four, also when all other vertices are on one side. Iterate this
+argument to obtain the expanded skeleton.
+
+A cut splitting two individual pieces has at least four internal
+edges. A cut splitting just one has at least two internal edges,
+and, if intact pieces lie on both sides, at least two more by
+the same deleted-vertex calculation. A cyclic cut with all intact
+pieces on one side meets the circuit-shore bound. A cut splitting
+no piece is a skeleton cut. The boundary of an individual piece
+exhibits equality. No loop or parallel edge is introduced
+because each piece has four distinct port vertices. A circuit
+visiting at least three pieces uses at least three joining edges
+and three internal edges. A circuit using just two joining
+edges has an internal path on both sides, with length at least
+two on a \(W_8\) side. Every seam incident to an edge-opened
+piece has a \(W_8\) on its other side. These observations also
+exclude short circuits with more joining edges, and all internal
+circuits have length at least five. Finally contract each
+connected replacement to recover \(S\).
+\end{proof}
+
+In particular, fix \emph{any} positive even defect \(d\). Use one
+vertex with \(k=d/2+1\) and use the second piece at all remaining
+vertices of four-regular four-edge-connected skeletons of increasing
+order, for example square toroidal grids. This gives simultaneous
+eleven-star and five-layer covers, exact minimum defect \(d\) and
+unbounded resistance and oddness. Consequently no positive constant
+times either resistance or oddness is a lower bound on either
+defect, even on cyclically four-edge-connected snarks of positive
+minimum defect. Taking the skeleton \(K_5\), with indices 2 and
+3 at two vertices and the second piece at three vertices, gives
+a 720-vertex example of minimum defect six. Its labelling, five
+layers, girth bound and absence of nontrivial cuts of size at
+most three are reconstructed in the supplement.
+
 \section{Scope of the reduction and reproducibility}
 The universal eleven-star implication and its BF counterpart have
 the same truth value over bridgeless cubic graphs. For two defects,
@@ -1324,9 +2017,30 @@ The finite joins and the punctured rings leave open the existence
 of a cyclically four-edge-connected BF graph without an
 eleven-star colouring.
 
+Defect parity gives \(d_+\le1\) or \(d_{\rm BF}\le1\) only at
+defect zero, which gives a 5-CDC. The disc and routed cases above
+cover specified classes with two defects. The zero-sum question
+for unrestricted six-poles remains open. Small oddness supplies
+different information. Huck and Kochol~\cite{hk} and
+Huck~\cite{huck} give 5-CDCs at oddness at most two and four,
+respectively. At oddness two the result of M\'a\v{c}ajov\'a and
+\v{S}koviera~\cite{ms} gives three perfect matchings with empty
+common intersection. Luo et al.~\cite{odd} treat Berge--Fulkerson
+for subclasses of permutation graphs and explicitly pose the
+general oddness-two question. Theorem~\ref{th:host} rules out a
+positive linear lower bound for defect in terms of oddness or
+resistance. A bounded upper defect at oddness two, a universal
+comparison \(d_+\le C d_{\rm BF}\) on unexpanded graphs, and
+additional cyclic five-cut restrictions remain open here.
+M\'a\v{c}ajov\'a and Mazzuoccolo~\cite{minimum} proved cyclic
+five-edge-connectivity for a smallest counterexample to BF itself.
+The implication studied here assumes a BF cover is given.
+
 The electronic supplement is a standalone archive. From its root,
 run \texttt{python3 -B run.py} with Python 3.10 or newer on macOS
-or Linux. No solver or network access is needed. It reconstructs
+or Linux. The fourteen suites use fresh, site-isolated interpreters.
+The routine \texttt{route\_cover} returns a minimum-cost five-layer
+labelling for integer costs under Theorem~\ref{th:threepaths}. No solver or network access is needed. It reconstructs
 the finite domains, matching covers, layer vectors, RUP instances
 and proofs, and the ordered joins from their two halves. Duads
 and layer labels are binary incidence masks, and edge order is
@@ -1342,7 +2056,7 @@ mathematical content of the paper. AI assistants (Codex and
 Antigravity) contributed substantially to proof exploration,
 verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{99}
 \raggedright
 \bibitem{deza}
 M. Deza and M. Dutour Sikiri\'c, Generalized cut and metric
@@ -1355,6 +2069,12 @@ Preprint \href{https://arxiv.org/abs/1706.02516}{arXiv:1706.02516}.
 J. Edmonds, Maximum matching and a polyhedron with 0,1-vertices,
 \emph{J. Res. Nat. Bur. Standards Sect. B} \textbf{69B} (1965), 125--130.
 
+\bibitem{fiol}
+M. A. Fiol and J. Vilaltella, Some results on the structure of
+multipoles in the study of snarks, \emph{Electron. J. Combin.}
+\textbf{22} (2015), P1.45.
+\href{https://doi.org/10.37236/3629}{doi:10.37236/3629}.
+
 \bibitem{fulkerson}
 D. R. Fulkerson, Blocking and anti-blocking pairs of polyhedra,
 \emph{Math. Programming} \textbf{1} (1971), 168--194.
@@ -1366,26 +2086,74 @@ Disproving the Petersen Coloring Conjecture: Theoretical Analysis
 and an Infinite Family of Counterexamples, preprint (2026),
 \href{https://arxiv.org/abs/2608.10028}{arXiv:2608.10028}.
 
+\bibitem{shortest}
+J. H\"agglund and K. Markstr\"om, Shortest cycle covers and cycle double
+covers with large 2-regular subgraphs, \emph{J. Comb.}
+\textbf{4} (2013), 457--468.
+
 \bibitem{hoffmann}
 A. Hoffmann-Ostenhof, A note on 5-cycle double covers,
 \emph{Graphs Combin.} \textbf{29} (2013), 977--979.
 \href{https://doi.org/10.1007/s00373-012-1169-8}{doi:10.1007/s00373-012-1169-8}.
 
+\bibitem{huck}
+A. Huck, On cycle-double covers of graphs of small oddness,
+\emph{Discrete Math.} \textbf{229} (2001), 125--165.
+\href{https://doi.org/10.1016/S0012-365X(00)00205-3}{doi:10.1016/S0012-365X(00)00205-3}.
+
+\bibitem{hk}
+A. Huck and M. Kochol, Five cycle double covers of some cubic graphs,
+\emph{J. Combin. Theory Ser. B} \textbf{64} (1995), 119--125.
+\href{https://doi.org/10.1006/jctb.1995.1029}{doi:10.1006/jctb.1995.1029}.
+
+\bibitem{apex}
+Y. Inoue, K. Kawarabayashi, R. Matsuo, A. Miyashita, B. Mohar,
+and T. Sonobe, Three-edge-coloring apex cubic graphs, preprint (2026),
+\href{https://arxiv.org/abs/2608.22870}{arXiv:2608.22870}.
+
 \bibitem{jaeger}
 F. Jaeger, On five-edge-colorings of cubic graphs and nowhere-zero
 flow problems, \emph{Ars Combin.} \textbf{20-B} (1985), 229--244.
+
+\bibitem{liu}
+S. Liu, R.-X. Hao and C.-Q. Zhang, Berge--Fulkerson coloring for some
+families of superposition snarks, \emph{European J. Combin.}
+\textbf{96} (2021), article 103344.
+\href{https://doi.org/10.1016/j.ejc.2021.103344}{doi:10.1016/j.ejc.2021.103344}.
 
 \bibitem{lovasz}
 L. Lov\'asz, Matching structure and the matching lattice,
 \emph{J. Combin. Theory Ser. B} \textbf{43} (1987), 187--222.
 
+\bibitem{odd}
+Y. Luo, R.-X. Hao, R. Luo, C.-Q. Zhang, and W. Zhou,
+Berge--Fulkerson conjecture, perfect matching partial coverings and
+odd dividers, \emph{J. Graph Theory} \textbf{114} (2027), no.~1,
+94--109, online July 14, 2026.
+\href{https://doi.org/10.1002/jgt.70097}{doi:10.1002/jgt.70097}.
+
+\bibitem{minimum}
+E. M\'a\v{c}ajov\'a and G. Mazzuoccolo, Reduction of the
+Berge--Fulkerson conjecture to cyclically 5-edge-connected snarks,
+\emph{Proc. Amer. Math. Soc.} \textbf{148} (2020), no.~11, 4643--4652.
+\href{https://doi.org/10.1090/proc/15057}{doi:10.1090/proc/15057}.
+
 \bibitem{multipoles}
 E. M\'a\v{c}ajov\'a, G. Mazzuoccolo and G. Tabarelli,
 Cycle separating cuts in possible counterexamples to the cycle
 double cover and the Berge--Fulkerson conjectures,
-\emph{Ars Math. Contemp.},
+\emph{Ars Math. Contemp.} \textbf{26} (2026), no.~2, article P2.03,
 \href{https://doi.org/10.26493/1855-3974.3409.c13}{doi:10.26493/1855-3974.3409.c13},
 Proposition~4.4 and Appendix.
+
+\bibitem{ms}
+E. M\'a\v{c}ajov\'a and M. \v{S}koviera, Sparsely intersecting
+perfect matchings in cubic graphs, \emph{Combinatorica}
+\textbf{34} (2014), 61--94.
+
+\bibitem{nw}
+C. St. J. A. Nash-Williams, Edge-disjoint spanning trees of finite
+graphs, \emph{J. London Math. Soc.} \textbf{36} (1961), 445--450.
 
 \bibitem{putman}
 B. Putman, A 112-Vertex Counterexample to the Petersen Coloring
@@ -1409,5 +2177,9 @@ The 52-vertex graphs have House of Graphs identifiers
 \href{https://houseofgraphs.org/graphs/57244}{57244}. The
 68-vertex graph has identifier
 \href{https://houseofgraphs.org/graphs/57280}{57280}.
+
+\bibitem{zhang}
+C.-Q. Zhang, Nowhere-zero 4-flows and cycle double covers,
+\emph{Discrete Math.} \textbf{154} (1996), 245--253.
 \end{thebibliography}
 \end{document}
